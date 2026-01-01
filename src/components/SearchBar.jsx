@@ -7,31 +7,25 @@ export default function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
     setColumns((prev) => {
       if (prev.length === 0) return [[value]];
-
-      const lastColumn = prev[prev.length - 1];
-      const lastValue = lastColumn[lastColumn.length - 1];
-
-      if (lastValue === value) {
-        return [
-          ...prev.slice(0, -1),
-          [...lastColumn, value],
-        ];
+      const lastCol = prev[prev.length - 1];
+      const lastVal = lastCol[lastCol.length - 1];
+      if (lastVal === value) {
+        return [...prev.slice(0, -1), [...lastCol, value]];
       }
       return [...prev, [value]];
     });
   };
 
   return (
-    <Container>
+    <Wrapper>
       <Form onSubmit={handleSubmit}>
-        <select value={value} onChange={(e) => setValue(e.target.value)}>
-          <option>Head</option>
-          <option>Tail</option>
-        </select>
-        <button type="submit">Submit</button>
+        <Select value={value} onChange={(e) => setValue(e.target.value)}>
+          <option value="Head">Head</option>
+          <option value="Tail">Tail</option>
+        </Select>
+        <Button type="submit">Submit</Button>
       </Form>
 
       <Board>
@@ -43,23 +37,40 @@ export default function App() {
           </Column>
         ))}
       </Board>
-    </Container>
+    </Wrapper>
   );
 }
 
-const Container = styled.div`
+const Wrapper = styled.div`
   padding: 40px;
 `;
 
 const Form = styled.form`
   display: flex;
+  justify-content: center;
   gap: 12px;
   margin-bottom: 40px;
 `;
 
+const Select = styled.select`
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+`;
+
+const Button = styled.button`
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #0d6efd;
+  color: white;
+  cursor: pointer;
+`;
+
 const Board = styled.div`
   display: flex;
-  gap: 40px; 
+  gap: 40px;
 `;
 
 const Column = styled.div`
@@ -70,5 +81,4 @@ const Column = styled.div`
 
 const Item = styled.div`
   color: red;
-  font-size: 14px;
 `;
